@@ -296,7 +296,15 @@
         }
 
         @media print {   
-            
+            body.hide-pt1-half .pt1-cols,
+body.hide-pt1-half .hy-cols {
+    display: none !important;
+}
+
+body.hide-pt2-final .pt2-cols,
+body.hide-pt2-final .final-cols {
+    display: none !important;
+}
             
             @page {
                 size: A4;
@@ -607,9 +615,21 @@ body.hide-pt2-final .pt2-cols,
                 </div>
             </div>
 <div class="no-print mb-3">
-    <input type="checkbox"  id="hidePT2Final" onchange="togglePT2FinalColumns(this)">
-     <!-- <input type="checkbox" checked id="hidePT2Final" onchange="togglePT2FinalColumns(this)"> -->
-    <label for="hidePT2Final"><strong>Hide Periodic Test 2 & Final Exam Columns When Printing</strong></label>
+
+    <input type="checkbox" id="hidePT2Final"
+        onchange="togglePT2FinalColumns(this)">
+    <label for="hidePT2Final">
+        <strong>Hide Periodic Test 2 & Final Exam When Printing</strong>
+    </label>
+
+    <br>
+
+    <input type="checkbox" id="hidePT1Half"
+        onchange="togglePT1HalfColumns(this)">
+    <label for="hidePT1Half">
+        <strong>Hide Periodic Test 1 & Half Yearly When Printing</strong>
+    </label>
+
 </div>
             <!-- <div class="alert alert-info py-2 px-3 mb-3 no-print" style="font-size: 14px;">
                 <strong>Before preparing marksheets:</strong>
@@ -621,8 +641,8 @@ body.hide-pt2-final .pt2-cols,
                     <thead>
                         <tr>
                             <th rowspan="2">Subject</th>
-                            <th colspan="3">Periodic Test 1</th>
-                            <th colspan="3">Half Yearly</th>
+                            <th colspan="3" class="pt1-cols">Periodic Test 1</th>
+<th colspan="3" class="hy-cols">Half Yearly</th>
 <!--                             <th colspan="3">Periodic Test 2</th>
                             <th colspan="3">Final Exam</th> -->
                             <th colspan="3" class="pt2-cols">Periodic Test 2</th>
@@ -1461,10 +1481,13 @@ function createExamCells(examType, subject, marks = {}) {
     const total = (written !== '' && oral !== '') ? parseFloat(written) + parseFloat(oral) : '';
 
     // Add column class for PT2 and Final
-    let colClass = '';
-    if (examType === 'pt2') colClass = 'pt2-cols';
-    if (examType === 'final') colClass = 'final-cols';
+   let colClass = '';
 
+if (examType === 'pt1') colClass = 'pt1-cols';
+if (examType === 'hy') colClass = 'hy-cols';
+if (examType === 'pt2') colClass = 'pt2-cols';
+if (examType === 'final') colClass = 'final-cols';
+    
     return `
         <td class="text-center ${colClass}">
             <input type="number" min="0" max="80" class="form-control form-control-sm text-center marks-input" 
@@ -1866,22 +1889,41 @@ function createExamCells(examType, subject, marks = {}) {
     </script>
     <script>
 function togglePT2FinalColumns(checkbox) {
-    if (checkbox.checked) {
-        document.body.classList.add('hide-pt2-final');
-    } else {
-        document.body.classList.remove('hide-pt2-final');
-    }
+    document.body.classList.toggle(
+        'hide-pt2-final',
+        checkbox.checked
+    );
 }
-// Ensure columns are hidden during print if checked
-window.addEventListener('beforeprint', function() {
-    if (document.getElementById('hidePT2Final').checked) {
-        document.body.classList.add('hide-pt2-final');
-    }
+
+function togglePT1HalfColumns(checkbox) {
+    document.body.classList.toggle(
+        'hide-pt1-half',
+        checkbox.checked
+    );
+}
+
+// Apply selected options when printing
+window.addEventListener('beforeprint', function () {
+
+    document.body.classList.toggle(
+        'hide-pt2-final',
+        document.getElementById('hidePT2Final').checked
+    );
+
+    document.body.classList.toggle(
+        'hide-pt1-half',
+        document.getElementById('hidePT1Half').checked
+    );
+
 });
-window.addEventListener('afterprint', function() {
+
+window.addEventListener('afterprint', function () {
+
     document.body.classList.remove('hide-pt2-final');
+    document.body.classList.remove('hide-pt1-half');
+
 });
-</script>
+    </script>
 <script src="../js/auth.js"></script>
 <script src="../js/exam-name-labels.js"></script>
 <script src="../js/school-profile.js"></script>
