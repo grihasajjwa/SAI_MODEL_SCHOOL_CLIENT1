@@ -296,11 +296,9 @@
         }
 
         @media print {   
+          
             body.hide-pt1-half .pt1-cols,
-body.hide-pt1-half .hy-cols {
-    display: none !important;
-}
-
+body.hide-pt1-half .hy-cols,
 body.hide-pt2-final .pt2-cols,
 body.hide-pt2-final .final-cols {
     display: none !important;
@@ -649,12 +647,24 @@ body.hide-pt2-final .pt2-cols,
 <th colspan="3" class="final-cols">Final Exam</th>
                         </tr>
                         <tr>
-                             <th>Written<br><span id="pt1WrittenMax"></span></th>
-                            <th>Oral<br><span id="pt1OralMax"></span></th>
-                            <th>Total<br><span id="pt1TotalMax"></span></th>
-                            <th>Written<br><span id="hyWrittenMax"></span></th>
-                            <th>Oral<br><span id="hyOralMax"></span></th>
-                            <th>Total<br><span id="hyTotalMax"></span></th>
+                           <tr>
+    <th class="pt1-cols">Written<br><span id="pt1WrittenMax"></span></th>
+    <th class="pt1-cols">Oral<br><span id="pt1OralMax"></span></th>
+    <th class="pt1-cols">Total<br><span id="pt1TotalMax"></span></th>
+
+    <th class="hy-cols">Written<br><span id="hyWrittenMax"></span></th>
+    <th class="hy-cols">Oral<br><span id="hyOralMax"></span></th>
+    <th class="hy-cols">Total<br><span id="hyTotalMax"></span></th>
+
+    <th class="pt2-cols">Written<br><span id="pt2WrittenMax"></span></th>
+    <th class="pt2-cols">Oral<br><span id="pt2OralMax"></span></th>
+    <th class="pt2-cols">Total<br><span id="pt2TotalMax"></span></th>
+
+    <th class="final-cols">Written<br><span id="finalWrittenMax"></span></th>
+    <th class="final-cols">Oral<br><span id="finalOralMax"></span></th>
+    <th class="final-cols">Total<br><span id="finalTotalMax"></span></th>
+</tr>
+                        
 <!--                             <th>Written<br><span id="pt2WrittenMax">(80)</span></th>
                             <th>Oral<br><span id="pt2OralMax">(20)</span></th>
                             <th>Total<br><span id="pt2TotalMax">(100)</span></th>
@@ -672,28 +682,36 @@ body.hide-pt2-final .pt2-cols,
                     <tbody id="marksTableBody">
                     </tbody>
                     <tfoot>
+                       <tr class="table-secondary">
+    <td><strong>Grand Total</strong></td>
+
+    <td colspan="2" class="pt1-cols"></td>
+    <td id="pt1Total" class="pt1-cols">0</td>
+
+    <td colspan="2" class="hy-cols"></td>
+    <td id="hyTotal" class="hy-cols">0</td>
+
+    <td colspan="2" class="pt2-cols"></td>
+    <td id="pt2Total" class="pt2-cols">0</td>
+
+    <td colspan="2" class="final-cols"></td>
+    <td id="finalTotal" class="final-cols">0</td>
+</tr>
                         <tr class="table-secondary">
-                            <td colspan="2"><strong>Grand Total</strong></td>
-                            <td colspan="0"></td>
-                            <td id="pt1Total">0</td>
-                            <td colspan="2"></td>
-                            <td id="hyTotal">0</td>
-                            <td colspan="2" class="pt2-cols"></td>
-                            <td id="pt2Total" class="pt2-cols">0</td>
-                            <td colspan="2" class="final-cols"></td>
-                            <td id="finalTotal" class="final-cols">0</td>
-                        </tr>
-                        <tr class="table-secondary">
-                            <td colspan="2"><strong>Percentage</strong></td>
-                            <td colspan="0"></td>
-                            <td id="pt1Percentage">0%</td>
-                            <td colspan="2"></td>
-                            <td id="hyPercentage">0%</td>
-                            <td colspan="2" class="pt2-cols"></td>
-                            <td id="pt2Percentage" class="pt2-cols">0%</td>
-                            <td colspan="2" class="final-cols"></td>
-                            <td id="finalPercentage" class="final-cols">0%</td>
-                        </tr>
+    <td><strong>Percentage</strong></td>
+
+    <td colspan="2" class="pt1-cols"></td>
+    <td id="pt1Percentage" class="pt1-cols">0%</td>
+
+    <td colspan="2" class="hy-cols"></td>
+    <td id="hyPercentage" class="hy-cols">0%</td>
+
+    <td colspan="2" class="pt2-cols"></td>
+    <td id="pt2Percentage" class="pt2-cols">0%</td>
+
+    <td colspan="2" class="final-cols"></td>
+    <td id="finalPercentage" class="final-cols">0%</td>
+</tr>
                         <tr class="table-secondary no-print">
                             <td colspan="2"><strong>Grade</strong></td>
                             <td colspan="0"></td>
@@ -705,10 +723,12 @@ body.hide-pt2-final .pt2-cols,
                             <td colspan="2" class="final-cols"></td>
                             <td id="finalGrade" class="final-cols">-</td>
                         </tr>
-                        <tr class="table-secondary">
-                            <td colspan="2"><strong>Overall Percentage</strong></td>
-                            <td colspan="12" class="text-center" id="overallPercentage">0%</td>
-                        </tr>
+                       <tr class="table-secondary">
+    <td colspan="2"><strong>Overall Percentage</strong></td>
+    <td colspan="11" class="text-center overall-result">
+        0%
+    </td>
+</tr>
                         <tr class="table-secondary">
                             <td colspan="2"><strong>Overall Grade</strong></td>
                             <td colspan="12" class="text-center" id="overallGrade">-</td>
@@ -1923,6 +1943,27 @@ window.addEventListener('afterprint', function () {
     document.body.classList.remove('hide-pt1-half');
 
 });
+
+        function adjustSummaryColspan() {
+
+    const hiddenColumns =
+        (document.getElementById('hidePT1Half').checked ? 6 : 0) +
+        (document.getElementById('hidePT2Final').checked ? 6 : 0);
+
+    const remainingColumns = 11 - hiddenColumns;
+
+    document.querySelectorAll('.overall-result').forEach(cell => {
+        cell.colSpan = Math.max(1, remainingColumns);
+    });
+}
+
+document.getElementById('hidePT1Half')
+    .addEventListener('change', adjustSummaryColspan);
+
+document.getElementById('hidePT2Final')
+    .addEventListener('change', adjustSummaryColspan);
+
+window.addEventListener('beforeprint', adjustSummaryColspan);
     </script>
 <script src="../js/auth.js"></script>
 <script src="../js/exam-name-labels.js"></script>
