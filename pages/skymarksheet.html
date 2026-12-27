@@ -296,13 +296,7 @@
         }
 
         @media print {   
-          
-            body.hide-pt1-half .pt1-cols,
-body.hide-pt1-half .hy-cols,
-body.hide-pt2-final .pt2-cols,
-body.hide-pt2-final .final-cols {
-    display: none !important;
-}
+            
             
             @page {
                 size: A4;
@@ -604,7 +598,7 @@ body.hide-pt2-final .pt2-cols,
                             <p class="mb-1"><strong>Academic Year:</strong> <span id="academicYearDisplay"></span></p>
                         </div>
                     </div>
-                    <div>
+                    <div class="student-photo-section">
                         <div class="student-photo-box">
                             <img id="studentPhoto" class="student-photo" src="../assets/images/logo.png" alt="Student Photo">
                         </div>
@@ -612,22 +606,21 @@ body.hide-pt2-final .pt2-cols,
                     </div>
                 </div>
             </div>
-<div class="no-print mb-3">
-
-    <input type="checkbox" id="hidePT2Final"
-        onchange="togglePT2FinalColumns(this)">
-    <label for="hidePT2Final">
-        <strong>Hide Periodic Test 2 & Final Exam When Printing</strong>
+<div class="no-print mb-3 d-flex flex-wrap gap-3">
+    <label class="form-check-label">
+        <input type="checkbox" id="hidePT1HY" onchange="togglePrintOption(this, 'hide-pt1-hy')">
+        <strong>Hide PT1 & Half Yearly Columns When Printing</strong>
     </label>
 
-    <br>
-
-    <input type="checkbox" id="hidePT1Half"
-        onchange="togglePT1HalfColumns(this)">
-    <label for="hidePT1Half">
-        <strong>Hide Periodic Test 1 & Half Yearly When Printing</strong>
+    <label class="form-check-label">
+        <input type="checkbox" id="hidePT2Final" onchange="togglePrintOption(this, 'hide-pt2-final')">
+        <strong>Hide PT2 & Final Exam Columns When Printing</strong>
     </label>
 
+    <label class="form-check-label">
+        <input type="checkbox" id="hideStudentPhoto" onchange="togglePrintOption(this, 'hide-student-photo')">
+        <strong>Hide Student Photo When Printing</strong>
+    </label>
 </div>
             <!-- <div class="alert alert-info py-2 px-3 mb-3 no-print" style="font-size: 14px;">
                 <strong>Before preparing marksheets:</strong>
@@ -640,31 +633,19 @@ body.hide-pt2-final .pt2-cols,
                         <tr>
                             <th rowspan="2">Subject</th>
                             <th colspan="3" class="pt1-cols">Periodic Test 1</th>
-<th colspan="3" class="hy-cols">Half Yearly</th>
+                            <th colspan="3" class="hy-cols">Half Yearly</th>
 <!--                             <th colspan="3">Periodic Test 2</th>
                             <th colspan="3">Final Exam</th> -->
                             <th colspan="3" class="pt2-cols">Periodic Test 2</th>
 <th colspan="3" class="final-cols">Final Exam</th>
                         </tr>
                         <tr>
-                           <tr>
-    <th class="pt1-cols">Written<br><span id="pt1WrittenMax"></span></th>
-    <th class="pt1-cols">Oral<br><span id="pt1OralMax"></span></th>
-    <th class="pt1-cols">Total<br><span id="pt1TotalMax"></span></th>
-
-    <th class="hy-cols">Written<br><span id="hyWrittenMax"></span></th>
-    <th class="hy-cols">Oral<br><span id="hyOralMax"></span></th>
-    <th class="hy-cols">Total<br><span id="hyTotalMax"></span></th>
-
-    <th class="pt2-cols">Written<br><span id="pt2WrittenMax"></span></th>
-    <th class="pt2-cols">Oral<br><span id="pt2OralMax"></span></th>
-    <th class="pt2-cols">Total<br><span id="pt2TotalMax"></span></th>
-
-    <th class="final-cols">Written<br><span id="finalWrittenMax"></span></th>
-    <th class="final-cols">Oral<br><span id="finalOralMax"></span></th>
-    <th class="final-cols">Total<br><span id="finalTotalMax"></span></th>
-</tr>
-                        
+                             <th class="pt1-cols">Written<br><span id="pt1WrittenMax"></span></th>
+                            <th class="pt1-cols">Oral<br><span id="pt1OralMax"></span></th>
+                            <th class="pt1-cols">Total<br><span id="pt1TotalMax"></span></th>
+                            <th class="hy-cols">Written<br><span id="hyWrittenMax"></span></th>
+                            <th class="hy-cols">Oral<br><span id="hyOralMax"></span></th>
+                            <th class="hy-cols">Total<br><span id="hyTotalMax"></span></th>
 <!--                             <th>Written<br><span id="pt2WrittenMax">(80)</span></th>
                             <th>Oral<br><span id="pt2OralMax">(20)</span></th>
                             <th>Total<br><span id="pt2TotalMax">(100)</span></th>
@@ -682,53 +663,43 @@ body.hide-pt2-final .pt2-cols,
                     <tbody id="marksTableBody">
                     </tbody>
                     <tfoot>
-                       <tr class="table-secondary">
-    <td><strong>Grand Total</strong></td>
-
-    <td colspan="2" class="pt1-cols"></td>
-    <td id="pt1Total" class="pt1-cols">0</td>
-
-    <td colspan="2" class="hy-cols"></td>
-    <td id="hyTotal" class="hy-cols">0</td>
-
-    <td colspan="2" class="pt2-cols"></td>
-    <td id="pt2Total" class="pt2-cols">0</td>
-
-    <td colspan="2" class="final-cols"></td>
-    <td id="finalTotal" class="final-cols">0</td>
-</tr>
                         <tr class="table-secondary">
-    <td><strong>Percentage</strong></td>
-
-    <td colspan="2" class="pt1-cols"></td>
-    <td id="pt1Percentage" class="pt1-cols">0%</td>
-
-    <td colspan="2" class="hy-cols"></td>
-    <td id="hyPercentage" class="hy-cols">0%</td>
-
-    <td colspan="2" class="pt2-cols"></td>
-    <td id="pt2Percentage" class="pt2-cols">0%</td>
-
-    <td colspan="2" class="final-cols"></td>
-    <td id="finalPercentage" class="final-cols">0%</td>
-</tr>
+                            <td colspan="2"><strong>Grand Total</strong></td>
+                            <td colspan="0"></td>
+                            <td class="pt1-cols" id="pt1Total">0</td>
+                            <td colspan="2"></td>
+                            <td class="hy-cols" id="hyTotal">0</td>
+                            <td colspan="2" class="pt2-cols"></td>
+                            <td id="pt2Total" class="pt2-cols">0</td>
+                            <td colspan="2" class="final-cols"></td>
+                            <td id="finalTotal" class="final-cols">0</td>
+                        </tr>
+                        <tr class="table-secondary">
+                            <td colspan="2"><strong>Percentage</strong></td>
+                            <td colspan="0"></td>
+                            <td class="pt1-cols" id="pt1Percentage">0%</td>
+                            <td colspan="2"></td>
+                            <td class="hy-cols" id="hyPercentage">0%</td>
+                            <td colspan="2" class="pt2-cols"></td>
+                            <td id="pt2Percentage" class="pt2-cols">0%</td>
+                            <td colspan="2" class="final-cols"></td>
+                            <td id="finalPercentage" class="final-cols">0%</td>
+                        </tr>
                         <tr class="table-secondary no-print">
                             <td colspan="2"><strong>Grade</strong></td>
                             <td colspan="0"></td>
-                            <td id="pt1Grade">-</td>
+                            <td class="pt1-cols" id="pt1Grade">-</td>
                             <td colspan="2"></td>
-                            <td id="hyGrade">-</td>
+                            <td class="hy-cols" id="hyGrade">-</td>
                             <td colspan="2" class="pt2-cols"></td>
                             <td id="pt2Grade" class="pt2-cols">-</td>
                             <td colspan="2" class="final-cols"></td>
                             <td id="finalGrade" class="final-cols">-</td>
                         </tr>
-                       <tr class="table-secondary">
-    <td colspan="2"><strong>Overall Percentage</strong></td>
-    <td colspan="11" class="text-center overall-result">
-        0%
-    </td>
-</tr>
+                        <tr class="table-secondary">
+                            <td colspan="2"><strong>Overall Percentage</strong></td>
+                            <td colspan="12" class="text-center" id="overallPercentage">0%</td>
+                        </tr>
                         <tr class="table-secondary">
                             <td colspan="2"><strong>Overall Grade</strong></td>
                             <td colspan="12" class="text-center" id="overallGrade">-</td>
@@ -1501,13 +1472,12 @@ function createExamCells(examType, subject, marks = {}) {
     const total = (written !== '' && oral !== '') ? parseFloat(written) + parseFloat(oral) : '';
 
     // Add column class for PT2 and Final
-   let colClass = '';
+    let colClass = '';
+    if (examType === 'pt1') colClass = 'pt1-cols';
+    if (examType === 'hy') colClass = 'hy-cols';
+    if (examType === 'pt2') colClass = 'pt2-cols';
+    if (examType === 'final') colClass = 'final-cols';
 
-if (examType === 'pt1') colClass = 'pt1-cols';
-if (examType === 'hy') colClass = 'hy-cols';
-if (examType === 'pt2') colClass = 'pt2-cols';
-if (examType === 'final') colClass = 'final-cols';
-    
     return `
         <td class="text-center ${colClass}">
             <input type="number" min="0" max="80" class="form-control form-control-sm text-center marks-input" 
@@ -1908,63 +1878,35 @@ if (examType === 'final') colClass = 'final-cols';
 
     </script>
     <script>
-function togglePT2FinalColumns(checkbox) {
-    document.body.classList.toggle(
-        'hide-pt2-final',
-        checkbox.checked
-    );
+function togglePrintOption(checkbox, className) {
+    document.body.classList.toggle(className, checkbox.checked);
 }
 
-function togglePT1HalfColumns(checkbox) {
+// Keep the print-only options in sync with the selected checkboxes.
+window.addEventListener('beforeprint', function() {
     document.body.classList.toggle(
-        'hide-pt1-half',
-        checkbox.checked
+        'hide-pt1-hy',
+        document.getElementById('hidePT1HY').checked
     );
-}
-
-// Apply selected options when printing
-window.addEventListener('beforeprint', function () {
-
     document.body.classList.toggle(
         'hide-pt2-final',
         document.getElementById('hidePT2Final').checked
     );
-
     document.body.classList.toggle(
-        'hide-pt1-half',
-        document.getElementById('hidePT1Half').checked
+        'hide-student-photo',
+        document.getElementById('hideStudentPhoto').checked
     );
-
 });
 
-window.addEventListener('afterprint', function () {
-
-    document.body.classList.remove('hide-pt2-final');
-    document.body.classList.remove('hide-pt1-half');
-
+// Restore the normal screen view after printing.
+window.addEventListener('afterprint', function() {
+    document.body.classList.remove(
+        'hide-pt1-hy',
+        'hide-pt2-final',
+        'hide-student-photo'
+    );
 });
-
-        function adjustSummaryColspan() {
-
-    const hiddenColumns =
-        (document.getElementById('hidePT1Half').checked ? 6 : 0) +
-        (document.getElementById('hidePT2Final').checked ? 6 : 0);
-
-    const remainingColumns = 11 - hiddenColumns;
-
-    document.querySelectorAll('.overall-result').forEach(cell => {
-        cell.colSpan = Math.max(1, remainingColumns);
-    });
-}
-
-document.getElementById('hidePT1Half')
-    .addEventListener('change', adjustSummaryColspan);
-
-document.getElementById('hidePT2Final')
-    .addEventListener('change', adjustSummaryColspan);
-
-window.addEventListener('beforeprint', adjustSummaryColspan);
-    </script>
+</script>
 <script src="../js/auth.js"></script>
 <script src="../js/exam-name-labels.js"></script>
 <script src="../js/school-profile.js"></script>
