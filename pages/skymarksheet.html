@@ -305,8 +305,11 @@
              .hide-print {
         display: none !important;
     }
-body.hide-pt2-final .pt2-cols,
-    body.hide-pt2-final .final-cols {
+body.hide-pt1-hy .pt1-cols,
+    body.hide-pt1-hy .hy-cols,
+    body.hide-pt2-final .pt2-cols,
+    body.hide-pt2-final .final-cols,
+    body.hide-student-photo .student-photo-section {
         display: none !important;
     }
             body {
@@ -666,9 +669,9 @@ body.hide-pt2-final .pt2-cols,
                         <tr class="table-secondary">
                             <td colspan="2"><strong>Grand Total</strong></td>
                             <td colspan="0"></td>
-                            <td class="pt1-cols" id="pt1Total">0</td>
+                            <td class="pt1-cols" class="pt1-cols" id="pt1Total">0</td>
                             <td colspan="2"></td>
-                            <td class="hy-cols" id="hyTotal">0</td>
+                            <td class="hy-cols" class="hy-cols" id="hyTotal">0</td>
                             <td colspan="2" class="pt2-cols"></td>
                             <td id="pt2Total" class="pt2-cols">0</td>
                             <td colspan="2" class="final-cols"></td>
@@ -677,9 +680,9 @@ body.hide-pt2-final .pt2-cols,
                         <tr class="table-secondary">
                             <td colspan="2"><strong>Percentage</strong></td>
                             <td colspan="0"></td>
-                            <td class="pt1-cols" id="pt1Percentage">0%</td>
+                            <td class="pt1-cols" class="pt1-cols" id="pt1Percentage">0%</td>
                             <td colspan="2"></td>
-                            <td class="hy-cols" id="hyPercentage">0%</td>
+                            <td class="hy-cols" class="hy-cols" id="hyPercentage">0%</td>
                             <td colspan="2" class="pt2-cols"></td>
                             <td id="pt2Percentage" class="pt2-cols">0%</td>
                             <td colspan="2" class="final-cols"></td>
@@ -688,9 +691,9 @@ body.hide-pt2-final .pt2-cols,
                         <tr class="table-secondary no-print">
                             <td colspan="2"><strong>Grade</strong></td>
                             <td colspan="0"></td>
-                            <td class="pt1-cols" id="pt1Grade">-</td>
+                            <td class="pt1-cols" class="pt1-cols" id="pt1Grade">-</td>
                             <td colspan="2"></td>
-                            <td class="hy-cols" id="hyGrade">-</td>
+                            <td class="hy-cols" class="hy-cols" id="hyGrade">-</td>
                             <td colspan="2" class="pt2-cols"></td>
                             <td id="pt2Grade" class="pt2-cols">-</td>
                             <td colspan="2" class="final-cols"></td>
@@ -1473,6 +1476,8 @@ function createExamCells(examType, subject, marks = {}) {
 
     // Add column class for PT2 and Final
     let colClass = '';
+    if (examType === 'pt1') colClass = 'pt1-cols';
+    if (examType === 'hy') colClass = 'hy-cols';
     if (examType === 'pt1') colClass = 'pt1-cols';
     if (examType === 'hy') colClass = 'hy-cols';
     if (examType === 'pt2') colClass = 'pt2-cols';
